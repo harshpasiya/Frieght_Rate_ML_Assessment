@@ -43,13 +43,15 @@ def run_eda(output_dir: Path = EDA_OUTPUT_DIR) -> dict:
             name: {"rows": int(len(df)), "columns": int(len(df.columns))}
             for name, df in datasets.items()
         },
-        "quality_report": str(output_dir / "quality_audit.json"),
-        "drift_report": str(output_dir / "drift_analysis.json"),
-        "target_report": str(output_dir / "target_signals.json"),
+        "quality_report": "outputs/eda/quality_audit.json",
+        "drift_report": "outputs/eda/drift_analysis.json",
+        "target_report": "outputs/eda/target_signals.json",
         "plots": {
-            name: [str(path) for path in value]
+            name: [path.relative_to(PROJECT_ROOT).as_posix() for path in value]
             if isinstance(value, list)
-            else None if value is None else str(value)
+            else None
+            if value is None
+            else Path(value).relative_to(PROJECT_ROOT).as_posix()
             for name, value in plots.items()
         },
     }

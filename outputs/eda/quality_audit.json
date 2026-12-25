@@ -234,7 +234,7 @@
       "equipment": 0,
       "weight": 0,
       "date": 0,
-      "predicted_rate": 31,
+      "predicted_rate": 0,
       "date_raw": 0,
       "lane": 0
     },
@@ -245,7 +245,7 @@
       "equipment": 0.0,
       "weight": 0.0,
       "date": 0.0,
-      "predicted_rate": 100.0,
+      "predicted_rate": 0.0,
       "date_raw": 0.0,
       "lane": 0.0
     },

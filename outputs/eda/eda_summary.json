@@ -13,25 +13,25 @@
       "columns": 9
     }
   },
-  "quality_report": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\quality_audit.json",
-  "drift_report": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_analysis.json",
-  "target_report": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_signals.json",
+  "quality_report": "outputs/eda/quality_audit.json",
+  "drift_report": "outputs/eda/drift_analysis.json",
+  "target_report": "outputs/eda/target_signals.json",
   "plots": {
-    "target_distribution": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_distribution.png",
+    "target_distribution": "outputs/eda/target_distribution.png",
     "numeric_vs_target": [
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_distance.png",
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_weight.png",
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_market_index.png",
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_quote_signal.png"
+      "outputs/eda/target_vs_distance.png",
+      "outputs/eda/target_vs_weight.png",
+      "outputs/eda/target_vs_market_index.png",
+      "outputs/eda/target_vs_quote_signal.png"
     ],
-    "target_over_time": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_over_time.png",
-    "train_missingness": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\train_missingness.png",
-    "validation_missingness": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\validation_missingness.png",
+    "target_over_time": "outputs/eda/target_over_time.png",
+    "train_missingness": "outputs/eda/train_missingness.png",
+    "validation_missingness": "outputs/eda/validation_missingness.png",
     "numeric_drift": [
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_distance.png",
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_weight.png",
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_market_index.png",
-      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_quote_signal.png"
+      "outputs/eda/drift_distance.png",
+      "outputs/eda/drift_weight.png",
+      "outputs/eda/drift_market_index.png",
+      "outputs/eda/drift_quote_signal.png"
     ]
   }
 }

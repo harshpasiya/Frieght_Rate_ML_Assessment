@@ -1,34 +1,75 @@
-# Freight Rate Prediction Challenge
+# Freight Rate Prediction Assessment
 
-See `Freight_Rate_ML_Assessment.pdf` for the assessment instructions.
+This repository develops and runs a freight-rate prediction model for the Spotter
+assessment.
 
-## What to do
+## Approach
 
-1. Train and validate your model using `data/train_test.csv`.
-2. Predict every load in `data/validation.csv`. Each load has a unique `load_id`.
-3. Fill the matching `predicted_rate` values in `data/validation_predictions_template.csv` and save it as `validation_predictions.csv`.
-4. Predict every row in `data/december_chart_inputs.csv` by filling its `predicted_rate` column.
-5. Install requirements and run the modeling/submission pipeline:
+- Audited schema, missingness, duplicate IDs/rows, dates, numeric ranges,
+  coordinates, drift, and target signals.
+- Corrected negative training and validation weights by taking absolute values;
+  missing weights remain for median imputation.
+- Identified equipment-relative target outliers using price per mile:
+  below 0.4x or above 2.5x the equipment median. Training outliers are excluded
+  from fit data; holdout outliers are retained for full metrics and reported
+  separately.
+- Used a chronological January-September fit and October holdout. The holdout
+  represents forward validation, though one test month is not enough to establish
+  stability across multiple future periods.
+- Used a HistGradientBoosting model for the submitted candidate because it
+  substantially outperformed Ridge on the October holdout.
+
+## Results
+
+The current October holdout metrics are recorded in
+`outputs/modeling/evaluation.json`.
+
+- Mean baseline MAE: approximately $1,176
+- Equipment-median price-per-mile baseline MAE: approximately $231
+- HistGradientBoosting MAE: approximately $115
+- HistGradientBoosting RMSE: approximately $649
+- Full holdout R2: approximately 0.819
+- Excluding equipment-relative target outliers: MAE approximately $58,
+  RMSE approximately $145
+
+December predictions are extrapolated from a model that did not observe
+November or December. The generated December chart should not be interpreted as
+proof of a holiday or seasonal effect.
+
+`market_index` and `quote_signal` are available in labeled/validation data but
+not in the fixed December input. They are not used by the submitted shared
+feature pipeline. Validation-only auxiliary features could not be used safely
+for the December chart without an explicit imputation policy.
+
+## Run
+
+Create an environment and install dependencies:
 
 ```bash
-python -m pip install -r requirements.txt
-python scripts/run_submission.py
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-The runner uses an October chronological holdout, trains the final model on all labeled
-development data, writes `validation_predictions.csv`, fills December predictions in
-`data/december_chart_inputs.csv`, and invokes `score.py`. The scorer validates both files
-and creates `scorer_results/candidate_december.png`.
-
-EDA can be reproduced separately with:
+Run EDA:
 
 ```bash
-python scripts/run_eda.py
+.venv\Scripts\python scripts\run_eda.py
 ```
 
-## Submit
+Run modeling and submission generation:
 
-- GitHub repository containing your code, dependencies, and run instructions
-- `validation_predictions.csv`
-- PDF or DOCX report containing your validation, data split approach and `candidate_december.png`
-- 2-3 minute Loom link
+```bash
+.venv\Scripts\python scripts\run_submission.py
+```
+
+The submission runner writes `validation_predictions.csv`, fills
+`data/december_chart_inputs.csv`, writes
+`outputs/modeling/evaluation.json`, and runs `score.py`.
+
+## Outputs
+
+- `validation_predictions.csv`: required 12,000 load predictions
+- `data/december_chart_inputs.csv`: fixed December inputs with predictions
+- `scorer_results/candidate_december.png`: scorer-generated chart
+- `outputs/eda/`: EDA tables and plots
+- `outputs/modeling/evaluation.json`: holdout and baseline metrics

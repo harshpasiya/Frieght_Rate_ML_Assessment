@@ -9,6 +9,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.config import DEC_PATH, TRAIN_PATH, VAL_PATH
+from src.modeling.cleaning import prepare_model_input
 from src.modeling.preprocessing import model_frame
 from src.modeling.train import evaluate, fit_final, write_evaluation_report
 
@@ -38,13 +39,13 @@ def run_submission() -> None:
 
     model = fit_final(train_df)
 
-    validation_frame = model_frame(validation_df)
+    validation_frame = model_frame(prepare_model_input(validation_df))
     validation_predictions = positive_predictions(model, validation_frame)
     validation_output = template[["load_id"]].copy()
     validation_output["predicted_rate"] = validation_predictions.to_numpy()
     validation_output.to_csv(OUTPUT_PREDICTIONS, index=False)
 
-    december_frame = model_frame(december_df)
+    december_frame = model_frame(prepare_model_input(december_df))
     december_df["predicted_rate"] = positive_predictions(model, december_frame).to_numpy()
     december_df.to_csv(DECEMBER_PREDICTIONS, index=False)
 
