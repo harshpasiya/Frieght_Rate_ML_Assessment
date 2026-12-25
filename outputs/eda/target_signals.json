@@ -1,0 +1,543 @@
+{
+  "target_distribution": {
+    "count": 48000,
+    "missing": 0,
+    "mean": 2373.9806822916667,
+    "median": 2030.76,
+    "std": 1486.4932447622946,
+    "min": 57.22,
+    "q25": 1251.5549999999998,
+    "q75": 3330.75,
+    "max": 25533.0
+  },
+  "target_non_positive": 0,
+  "categorical_signals": {
+    "pickup": {
+      "count": 48000,
+      "categories": [
+        {
+          "category": "Oklahoma City",
+          "count": 1242,
+          "mean_target": 2219.0750966183573,
+          "median_target": 2138.895
+        },
+        {
+          "category": "Lexington",
+          "count": 1209,
+          "mean_target": 1824.1402729528534,
+          "median_target": 1374.59
+        },
+        {
+          "category": "Bakersfield",
+          "count": 1193,
+          "mean_target": 3519.3654484492877,
+          "median_target": 3804.88
+        },
+        {
+          "category": "Fort Wayne",
+          "count": 1170,
+          "mean_target": 1996.9604615384617,
+          "median_target": 1711.435
+        },
+        {
+          "category": "Hartford",
+          "count": 1150,
+          "mean_target": 2671.385408695652,
+          "median_target": 2228.705
+        },
+        {
+          "category": "Richmond",
+          "count": 1140,
+          "mean_target": 2288.463087719298,
+          "median_target": 1746.6950000000002
+        },
+        {
+          "category": "Nashville",
+          "count": 1124,
+          "mean_target": 1761.9692259786477,
+          "median_target": 1435.715
+        },
+        {
+          "category": "Phoenix",
+          "count": 1121,
+          "mean_target": 3764.774763603925,
+          "median_target": 3935.62
+        },
+        {
+          "category": "Baton Rouge",
+          "count": 1115,
+          "mean_target": 2105.062403587444,
+          "median_target": 1902.94
+        },
+        {
+          "category": "Mobile",
+          "count": 1094,
+          "mean_target": 1949.7951279707497,
+          "median_target": 1669.6750000000002
+        },
+        {
+          "category": "Cincinnati",
+          "count": 1080,
+          "mean_target": 1775.1671851851852,
+          "median_target": 1436.255
+        },
+        {
+          "category": "Shreveport",
+          "count": 1062,
+          "mean_target": 1935.904086629002,
+          "median_target": 1744.22
+        },
+        {
+          "category": "Kansas City",
+          "count": 1053,
+          "mean_target": 1903.472744539411,
+          "median_target": 1740.57
+        },
+        {
+          "category": "Columbia",
+          "count": 1049,
+          "mean_target": 1940.0826310772163,
+          "median_target": 1561.4
+        },
+        {
+          "category": "Atlanta",
+          "count": 1029,
+          "mean_target": 1788.589504373178,
+          "median_target": 1411.05
+        },
+        {
+          "category": "San Antonio",
+          "count": 972,
+          "mean_target": 2390.5106378600826,
+          "median_target": 2341.29
+        },
+        {
+          "category": "Philadelphia",
+          "count": 946,
+          "mean_target": 2502.4239429175473,
+          "median_target": 2081.895
+        },
+        {
+          "category": "Los Angeles",
+          "count": 945,
+          "mean_target": 3729.6383915343918,
+          "median_target": 3996.61
+        },
+        {
+          "category": "Milwaukee",
+          "count": 944,
+          "mean_target": 1858.5488029661017,
+          "median_target": 1594.225
+        },
+        {
+          "category": "Tucson",
+          "count": 944,
+          "mean_target": 3310.9962711864405,
+          "median_target": 3535.995
+        }
+      ]
+    },
+    "delivery": {
+      "count": 48000,
+      "categories": [
+        {
+          "category": "Lexington",
+          "count": 1197,
+          "mean_target": 1825.9326984126988,
+          "median_target": 1391.98
+        },
+        {
+          "category": "Fort Wayne",
+          "count": 1176,
+          "mean_target": 1981.883494897959,
+          "median_target": 1700.17
+        },
+        {
+          "category": "Baton Rouge",
+          "count": 1167,
+          "mean_target": 2109.5200599828618,
+          "median_target": 1939.01
+        },
+        {
+          "category": "Bakersfield",
+          "count": 1156,
+          "mean_target": 3532.1988927335638,
+          "median_target": 3742.535
+        },
+        {
+          "category": "Hartford",
+          "count": 1143,
+          "mean_target": 2686.9953718285215,
+          "median_target": 2248.05
+        },
+        {
+          "category": "Oklahoma City",
+          "count": 1140,
+          "mean_target": 2332.6837017543858,
+          "median_target": 2224.92
+        },
+        {
+          "category": "Richmond",
+          "count": 1109,
+          "mean_target": 2231.707448151488,
+          "median_target": 1691.98
+        },
+        {
+          "category": "Atlanta",
+          "count": 1096,
+          "mean_target": 1796.1784489051095,
+          "median_target": 1475.73
+        },
+        {
+          "category": "Phoenix",
+          "count": 1090,
+          "mean_target": 3751.4731100917434,
+          "median_target": 3921.98
+        },
+        {
+          "category": "Mobile",
+          "count": 1089,
+          "mean_target": 1957.161349862259,
+          "median_target": 1769.32
+        },
+        {
+          "category": "Cincinnati",
+          "count": 1084,
+          "mean_target": 1743.2549723247234,
+          "median_target": 1401.65
+        },
+        {
+          "category": "Columbia",
+          "count": 1071,
+          "mean_target": 1905.366909430439,
+          "median_target": 1523.87
+        },
+        {
+          "category": "Nashville",
+          "count": 1064,
+          "mean_target": 1777.2443796992482,
+          "median_target": 1512.99
+        },
+        {
+          "category": "Tucson",
+          "count": 997,
+          "mean_target": 3363.189789368104,
+          "median_target": 3591.79
+        },
+        {
+          "category": "Shreveport",
+          "count": 983,
+          "mean_target": 2061.1617802644964,
+          "median_target": 1799.01
+        },
+        {
+          "category": "Kansas City",
+          "count": 980,
+          "mean_target": 1869.4055204081635,
+          "median_target": 1743.095
+        },
+        {
+          "category": "San Antonio",
+          "count": 965,
+          "mean_target": 2342.243886010363,
+          "median_target": 2345.01
+        },
+        {
+          "category": "Philadelphia",
+          "count": 959,
+          "mean_target": 2522.0362565172054,
+          "median_target": 2077.58
+        },
+        {
+          "category": "Los Angeles",
+          "count": 955,
+          "mean_target": 3742.2509319371725,
+          "median_target": 4046.09
+        },
+        {
+          "category": "Syracuse",
+          "count": 926,
+          "mean_target": 2469.81192224622,
+          "median_target": 1927.73
+        }
+      ]
+    },
+    "equipment": {
+      "count": 48000,
+      "categories": [
+        {
+          "category": "Dry Van",
+          "count": 27202,
+          "mean_target": 2271.5486861260206,
+          "median_target": 1953.035
+        },
+        {
+          "category": "Reefer",
+          "count": 12045,
+          "mean_target": 2553.636938978829,
+          "median_target": 2196.67
+        },
+        {
+          "category": "Flatbed",
+          "count": 8753,
+          "mean_target": 2445.0872226665147,
+          "median_target": 2076.81
+        }
+      ]
+    }
+  },
+  "target_correlations": {
+    "distance": 0.9085191518300771,
+    "weight": 0.03483986417760008,
+    "market_index": 0.034165098295577574,
+    "quote_signal": -0.03985797823788119,
+    "haversine_miles": 0.9082025676402123,
+    "circuity_ratio": -0.18787379583015001,
+    "rate_per_mile": 0.003146910961962437
+  },
+  "monthly_target": {
+    "2025-01": {
+      "count": 4918,
+      "missing": 0,
+      "mean": 2255.9670475803173,
+      "median": 1915.2,
+      "std": 1454.2749518596306,
+      "min": 67.8,
+      "q25": 1171.125,
+      "q75": 3133.455,
+      "max": 24140.21
+    },
+    "2025-02": {
+      "count": 4337,
+      "missing": 0,
+      "mean": 2273.8048005533774,
+      "median": 1994.25,
+      "std": 1317.0771053836584,
+      "min": 57.22,
+      "q25": 1236.64,
+      "q75": 3184.61,
+      "max": 10945.08
+    },
+    "2025-03": {
+      "count": 5036,
+      "missing": 0,
+      "mean": 2372.268091739476,
+      "median": 2022.92,
+      "std": 1462.5316153199424,
+      "min": 94.72,
+      "q25": 1248.2849999999999,
+      "q75": 3355.795,
+      "max": 25533.0
+    },
+    "2025-04": {
+      "count": 4819,
+      "missing": 0,
+      "mean": 2372.1623075326834,
+      "median": 2044.24,
+      "std": 1463.1024566793417,
+      "min": 63.36,
+      "q25": 1271.43,
+      "q75": 3340.065,
+      "max": 23662.71
+    },
+    "2025-05": {
+      "count": 4913,
+      "missing": 0,
+      "mean": 2421.776342357012,
+      "median": 2065.51,
+      "std": 1486.0714363546388,
+      "min": 141.81,
+      "q25": 1289.34,
+      "q75": 3420.45,
+      "max": 17772.53
+    },
+    "2025-06": {
+      "count": 4783,
+      "missing": 0,
+      "mean": 2497.0301149905918,
+      "median": 2120.22,
+      "std": 1606.7073017039588,
+      "min": 172.72,
+      "q25": 1322.87,
+      "q75": 3514.11,
+      "max": 23580.42
+    },
+    "2025-07": {
+      "count": 4912,
+      "missing": 0,
+      "mean": 2415.162029723127,
+      "median": 2059.145,
+      "std": 1504.9432956965916,
+      "min": 59.68,
+      "q25": 1278.92,
+      "q75": 3416.4075000000003,
+      "max": 19042.39
+    },
+    "2025-08": {
+      "count": 4759,
+      "missing": 0,
+      "mean": 2338.407661273377,
+      "median": 2015.73,
+      "std": 1474.979672445424,
+      "min": 82.38,
+      "q25": 1241.1,
+      "q75": 3268.3050000000003,
+      "max": 24294.98
+    },
+    "2025-09": {
+      "count": 4670,
+      "missing": 0,
+      "mean": 2406.374012847966,
+      "median": 2057.13,
+      "std": 1523.48398286419,
+      "min": 170.36,
+      "q25": 1251.9775,
+      "q75": 3368.845,
+      "max": 20361.89
+    },
+    "2025-10": {
+      "count": 4853,
+      "missing": 0,
+      "mean": 2379.051374407583,
+      "median": 2035.9,
+      "std": 1528.7140384512943,
+      "min": 104.38,
+      "q25": 1231.13,
+      "q75": 3305.45,
+      "max": 19110.3
+    }
+  },
+  "date_coverage": {
+    "min": "2025-01-01T00:00:00",
+    "max": "2025-10-31T00:00:00"
+  },
+  "lane_target_signals": {
+    "count": 48000,
+    "categories": [
+      {
+        "category": "Columbia -> Oklahoma City",
+        "count": 39,
+        "mean_target": 2330.7346153846156,
+        "median_target": 2327.43
+      },
+      {
+        "category": "Lexington -> Atlanta",
+        "count": 39,
+        "mean_target": 560.1061538461537,
+        "median_target": 553.63
+      },
+      {
+        "category": "Phoenix -> Shreveport",
+        "count": 39,
+        "mean_target": 3507.6184615384614,
+        "median_target": 3554.43
+      },
+      {
+        "category": "Fort Wayne -> Philadelphia",
+        "count": 38,
+        "mean_target": 1681.032631578947,
+        "median_target": 1708.835
+      },
+      {
+        "category": "Fort Wayne -> Hartford",
+        "count": 37,
+        "mean_target": 1938.6572972972972,
+        "median_target": 1725.99
+      },
+      {
+        "category": "Lexington -> Cincinnati",
+        "count": 37,
+        "mean_target": 396.6918918918919,
+        "median_target": 377.1
+      },
+      {
+        "category": "Lexington -> Kansas City",
+        "count": 37,
+        "mean_target": 1042.4745945945945,
+        "median_target": 1029.8
+      },
+      {
+        "category": "Richmond -> Oklahoma City",
+        "count": 37,
+        "mean_target": 3093.435945945946,
+        "median_target": 3126.49
+      },
+      {
+        "category": "Richmond -> Phoenix",
+        "count": 37,
+        "mean_target": 5190.1945945945945,
+        "median_target": 5010.88
+      },
+      {
+        "category": "Shreveport -> Hartford",
+        "count": 37,
+        "mean_target": 2867.7681081081087,
+        "median_target": 2812.52
+      },
+      {
+        "category": "Fort Wayne -> Cincinnati",
+        "count": 36,
+        "mean_target": 871.521111111111,
+        "median_target": 857.1500000000001
+      },
+      {
+        "category": "Mobile -> Phoenix",
+        "count": 36,
+        "mean_target": 4180.469166666666,
+        "median_target": 3842.0
+      },
+      {
+        "category": "Bakersfield -> Hartford",
+        "count": 35,
+        "mean_target": 5998.482285714285,
+        "median_target": 5402.59
+      },
+      {
+        "category": "Columbia -> Montgomery",
+        "count": 35,
+        "mean_target": 837.9188571428573,
+        "median_target": 828.77
+      },
+      {
+        "category": "Fort Wayne -> Lexington",
+        "count": 35,
+        "mean_target": 947.3425714285713,
+        "median_target": 880.62
+      },
+      {
+        "category": "Hartford -> Baton Rouge",
+        "count": 35,
+        "mean_target": 3102.180571428571,
+        "median_target": 3101.26
+      },
+      {
+        "category": "Nashville -> Baton Rouge",
+        "count": 35,
+        "mean_target": 1189.6242857142856,
+        "median_target": 1161.24
+      },
+      {
+        "category": "Oklahoma City -> Atlanta",
+        "count": 35,
+        "mean_target": 1895.6037142857144,
+        "median_target": 1909.99
+      },
+      {
+        "category": "Oklahoma City -> Columbia",
+        "count": 35,
+        "mean_target": 2333.6028571428574,
+        "median_target": 2279.32
+      },
+      {
+        "category": "Oklahoma City -> Mobile",
+        "count": 35,
+        "mean_target": 1517.0431428571428,
+        "median_target": 1644.7
+      }
+    ]
+  },
+  "suspicious_derived_or_route_values": {
+    "haversine_miles": 0,
+    "distance": 0
+  }
+}

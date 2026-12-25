@@ -1,0 +1,37 @@
+{
+  "shapes": {
+    "train": {
+      "rows": 48000,
+      "columns": 19
+    },
+    "val": {
+      "rows": 12000,
+      "columns": 17
+    },
+    "dec": {
+      "rows": 31,
+      "columns": 9
+    }
+  },
+  "quality_report": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\quality_audit.json",
+  "drift_report": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_analysis.json",
+  "target_report": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_signals.json",
+  "plots": {
+    "target_distribution": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_distribution.png",
+    "numeric_vs_target": [
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_distance.png",
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_weight.png",
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_market_index.png",
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_vs_quote_signal.png"
+    ],
+    "target_over_time": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\target_over_time.png",
+    "train_missingness": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\train_missingness.png",
+    "validation_missingness": "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\validation_missingness.png",
+    "numeric_drift": [
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_distance.png",
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_weight.png",
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_market_index.png",
+      "C:\\Users\\Hp\\Desktop\\Job-Search-2026\\Freight_Rate_ML_Review\\outputs\\eda\\drift_quote_signal.png"
+    ]
+  }
+}
