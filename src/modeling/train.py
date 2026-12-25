@@ -1,14 +1,14 @@
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
-from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import numpy as np
 from sklearn.pipeline import Pipeline
 
 from src.config import TARGET_COL
-from src.modeling.preprocessing import make_preprocessor, model_frame
+from src.modeling.candidates import make_ridge_model
+from src.modeling.preprocessing import model_frame
 from src.modeling.split import chronological_holdout
 
 
@@ -23,21 +23,7 @@ def metrics(y_true: pd.Series, y_pred: np.ndarray) -> dict:
 
 
 def make_model() -> Pipeline:
-    return Pipeline(
-        [
-            ("preprocessor", make_preprocessor()),
-            (
-                "model",
-                HistGradientBoostingRegressor(
-                    learning_rate=0.08,
-                    max_iter=300,
-                    max_leaf_nodes=31,
-                    l2_regularization=1.0,
-                    random_state=42,
-                ),
-            ),
-        ]
-    )
+    return make_ridge_model(alpha=1000.0)
 
 
 def evaluate(train_df: pd.DataFrame, holdout_month: str = "2025-10") -> dict:
@@ -57,7 +43,7 @@ def evaluate(train_df: pd.DataFrame, holdout_month: str = "2025-10") -> dict:
         "fit_rows": len(fit_df),
         "holdout_rows": len(holdout_df),
         "mean_baseline": metrics(y_holdout, baseline),
-        "hist_gradient_boosting": metrics(y_holdout, predictions),
+        "ridge_alpha_1000": metrics(y_holdout, predictions),
     }
     return report
 
