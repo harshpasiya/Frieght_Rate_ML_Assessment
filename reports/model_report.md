@@ -29,6 +29,16 @@ The fit period is January through September 2025 and the holdout is October
 2025. This is chronological and avoids training on future observations. It is
 also limited to one test period; two future periods would be stronger.
 
+## 3.1 Why the split is chronological
+
+The submission target is a future period: validation begins in November 2025,
+after the labeled training period ends in October 2025. A random split would
+place nearby/future observations in fit data and can leak time patterns that
+would not be available in deployment. The January–September fit and October
+holdout therefore mirror forward prediction more closely than a random split.
+This is still only one test month, so multiple future periods would strengthen
+the estimate.
+
 ## 4. Model comparison
 
 The final candidate is HistGradientBoosting with categorical one-hot encoding
@@ -58,7 +68,7 @@ Those rows have very large error and pull aggregate RMSE upward. The normal
 subset's $57.89 MAE is substantially lower and should not be presented as the
 full-holdout result.
 
-The Ridege and HistGradientBoosting error patterns have not been fully
+The Ridge and HistGradientBoosting error patterns have not been fully
 characterized for every short-trip slice in this report; prior uncleaned Ridge
 short-trip observations are not used as evidence. Coordinates are available but
 the submitted model uses city categories rather than a geographic distance or
@@ -66,9 +76,10 @@ coordinate representation.
 
 Eight cities are absent from training and affect 1,447 validation loads
 (approximately 12%). `market_index` and `quote_signal` were tested in a separate
-HistGradientBoosting candidate including those fields. On the cleaned October
-holdout it scored MAE $124.34, RMSE $649.69, versus $114.86/$649.48 for the
-submitted shared-feature candidate. It was therefore not selected. The auxiliary
+HistGradientBoosting candidate including those fields. The reproducible
+candidate-comparison script scored full-holdout MAE $123.93 and RMSE $649.44,
+versus $114.86/$649.48 for the submitted shared-feature candidate. It was
+therefore not selected. The auxiliary
 candidate cannot generate the fixed December chart directly because December
 inputs omit both fields; using it for validation and December would require
 an explicit December imputation policy or a separate December model.

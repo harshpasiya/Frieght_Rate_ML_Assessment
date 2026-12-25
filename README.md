@@ -37,9 +37,12 @@ November or December. The generated December chart should not be interpreted as
 proof of a holiday or seasonal effect.
 
 `market_index` and `quote_signal` are available in labeled/validation data but
-not in the fixed December input. They are not used by the submitted shared
-feature pipeline. Validation-only auxiliary features could not be used safely
-for the December chart without an explicit imputation policy.
+not in the fixed December input. `scripts/run_comparisons.py` includes a
+reproducible auxiliary-feature candidate and Ridge comparison on the same
+cleaned October holdout. The auxiliary candidate scored MAE approximately
+$123.93 versus $114.86 for the submitted shared-feature candidate, so it was
+not selected. Its December behavior would require an explicit imputation policy
+because the fixed December input omits both fields.
 
 ## Run
 
@@ -60,6 +63,12 @@ Run modeling and submission generation:
 
 ```bash
 .venv\Scripts\python scripts\run_submission.py
+```
+
+Run Ridge and auxiliary-feature comparisons:
+
+```bash
+.venv\Scripts\python scripts\run_comparisons.py
 ```
 
 The submission runner writes `validation_predictions.csv`, fills
