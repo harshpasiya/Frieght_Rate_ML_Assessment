@@ -1,98 +1,80 @@
-# Freight Rate Model Report
+# Freight Rate Prediction
 
-## 1. Objective
+Model report | Harsh Pasiyawala
 
-The task is to predict `posted_rate` for 12,000 validation loads and 31 fixed
-December rows. This report describes the data audit, split, cleaning, model
-comparison, results, limitations, and submission outputs.
+## Summary
 
-## 2. Data and data quality
+The goal is to predict the posted rate of 12,000 truckloads in November and December 2025, using 48,000 labeled loads from January to October 2025.
 
-The labeled development data contains 48,000 rows from 2025-01-01 through
-2025-10-31. Validation contains 12,000 rows from 2025-11-01 through 2025-12-31.
-The audit found missing `weight` and `market_index` values, negative weights,
-and duplicate-row/ID checks were clean.
+- **Model:** gradient boosting (scikit-learn HistGradientBoostingRegressor).
+- **Validation:** trained on January to September, tested on October.
+- **Result:** mean absolute error (MAE) of $114.86 on all October loads, compared with $231.33 for a price-per-mile baseline.
+- **Main caveat:** the model has never seen November or December, so its results there are extrapolated.
 
-Negative weights in training (292) and validation (145) are treated as sign
-errors and converted to absolute values. Missing weights are median-imputed in
-the modeling pipeline.
+## 1. Validation approach and data split
 
-Price-per-mile outliers are defined within equipment: `posted_rate / distance`
-below 0.4 times or above 2.5 times the equipment median. This identified 602
-labeled training rows and 71 odd rows in the October holdout using the holdout
-equipment median. Training outliers are excluded from fit data. Holdout outliers
-remain in full metrics and are reported separately rather than silently removed.
+The predictions cover months that come after the training data. I therefore split by time instead of at random.
 
-## 3. Validation approach
+| Set | Period | Loads |
+|---|---|---|
+| Training | January to September 2025 | 42,616 after cleaning |
+| Test | October 2025 | 4,853 |
+| Final predictions | November to December 2025 | 12,000 |
 
-The fit period is January through September 2025 and the holdout is October
-2025. This is chronological and avoids training on future observations. It is
-also limited to one test period; two future periods would be stronger.
+A random split would mix later loads into training. The model could then learn from the future, and the score would look better than it should. Testing on October is closer to the real task.
 
-## 3.1 Why the split is chronological
+After testing, I retrained the same model on all ten cleaned months before making the final predictions.
 
-The submission target is a future period: validation begins in November 2025,
-after the labeled training period ends in October 2025. A random split would
-place nearby/future observations in fit data and can leak time patterns that
-would not be available in deployment. The January–September fit and October
-holdout therefore mirror forward prediction more closely than a random split.
-This is still only one test month, so multiple future periods would strengthen
-the estimate.
+## 2. Key findings from the data
+
+Distance is the strongest driver of price, with a correlation of 0.91. Most loads follow a clear band, but a small group sits far above or below it.
+
+![Figure 1. Posted rate against distance for the 48,000 labeled loads.](../outputs/eda/target_vs_distance.png)
+
+*Figure 1. Posted rate against distance for the 48,000 labeled loads.*
+
+## 3. Data quality and cleaning
+
+| Issue | Found | What I did |
+|---|---|---|
+| Negative weights | 292 training, 145 validation | Treated as sign errors and made positive |
+| Missing weights | 300 training, 165 validation | Filled with the training median |
+| Unusual prices | 602 labeled loads | Removed from training; kept when testing on October |
+| Missing market_index | 374 training, 249 validation | No effect on the submitted model, which does not use this column |
+| Duplicate rows or load IDs | None | No action needed |
+
+A price is unusual when its price per mile is below 0.4 times or above 2.5 times the median for its equipment type. I removed these loads from training so the model learns normal pricing. I kept them when testing on October because removing them would hide real errors. The final model, trained on all ten months, leaves out all 602.
 
 ## 4. Model comparison
 
-The final candidate is HistGradientBoosting with categorical one-hot encoding
-and median-imputed numeric features. A mean baseline and an equipment-median
-price-per-mile baseline are included for comparison.
+All models used the same October test, and the trained models used the same cleaned data. The last column leaves out the 71 October loads with unusual prices.
 
-Current October results:
+| Model | MAE | RMSE | R² | MAE without unusual prices |
+|---|---|---|---|---|
+| Average price (baseline) | $1,175.74 | $1,528.82 | 0.000 | – |
+| Median price per mile × distance (baseline) | $231.33 | $683.89 | 0.800 | – |
+| Ridge regression (alpha = 1000) | $160.31 | $661.83 | 0.813 | $104.11 |
+| Gradient boosting + market columns | $123.93 | $649.44 | 0.819 | $67.14 |
+| Gradient boosting (submitted) | $114.86 | $649.48 | 0.819 | $57.89 |
 
-| Candidate | MAE | RMSE | R2 |
-|---|---:|---:|---:|
-| Mean baseline | ~1,175.74 | ~1,528.82 | ~0.00 |
-| Equipment-median PPM baseline | ~231.33 | ~683.89 | ~0.800 |
-| HistGradientBoosting, full holdout | ~114.86 | ~649.48 | ~0.819 |
-| HistGradientBoosting, excluding odd targets | ~57.89 | ~145.08 | ~0.989 |
-| Ridge (alpha=1000), full holdout, same cleaned data | ~160.31 | ~661.83 | ~0.813 |
-| Ridge (alpha=1000), excluding odd targets | ~104.11 | ~179.97 | ~0.983 |
+- **Why gradient boosting:** it had the lowest MAE. It can also learn how distance, location and equipment work together, which Ridge cannot do with these inputs.
+- **Why not the market columns:** adding market_index and quote_signal raised the MAE to $123.93. The December chart inputs do not include them either.
+- **Why RMSE is much higher than MAE:** RMSE penalizes large errors more heavily, and the 71 unusual loads cause very large ones. Without them, RMSE falls from $649.48 to $145.08.
 
-Ridge was rerun on exactly the same cleaned fit and holdout data as
-HistGradientBoosting. It was worse on the full October holdout (MAE $160.31
-versus $114.86) and without odd targets (MAE $104.11 versus $57.89), so its
-smoother December extrapolation was not enough to justify selection.
+## 5. December prediction chart
 
-## 5. Error slices and limitations
+![Figure 2. Chart created by score.py: Lexington to Fort Wayne, 360 miles, Dry Van, 32,000 lb.](../scorer_results/candidate_december.png)
 
-The full holdout remains sensitive to 71 equipment-relative target outliers.
-Those rows have very large error and pull aggregate RMSE upward. The normal
-subset's $57.89 MAE is substantially lower and should not be presented as the
-full-holdout result.
+*Figure 2. Chart created by score.py: Lexington to Fort Wayne, 360 miles, Dry Van, 32,000 lb.*
 
-The Ridge and HistGradientBoosting error patterns have not been fully
-characterized for every short-trip slice in this report; prior uncleaned Ridge
-short-trip observations are not used as evidence. Coordinates are available but
-the submitted model uses city categories rather than a geographic distance or
-coordinate representation.
+The predicted rate moves from $833 to $824 during December. The steps come from how decision trees split dates. They are not evidence of a market or holiday trend.
 
-Eight cities are absent from training and affect 1,447 validation loads
-(approximately 12%). `market_index` and `quote_signal` were tested in a separate
-HistGradientBoosting candidate including those fields. The reproducible
-candidate-comparison script scored full-holdout MAE $123.93 and RMSE $649.44,
-versus $114.86/$649.48 for the submitted shared-feature candidate. It was
-therefore not selected. The auxiliary
-candidate cannot generate the fixed December chart directly because December
-inputs omit both fields; using it for validation and December would require
-an explicit December imputation policy or a separate December model.
+## 6. Limitations and next steps
 
-## 6. December
+- **One test month:** I would test on several months to check that the result is stable.
+- **New cities:** eight validation cities are not in the training data, affecting 1,447 loads (about 12%). The model has no city information for them. I would test using coordinates.
+- **Unusual prices:** the model does not predict these well. I would ask whether they are data errors or real loads, such as urgent shipments.
 
-The fixed December chart is model-derived extrapolation. The model never saw
-November or December. The fixed-lane predictions decline from $833 to $824;
-tree date splits, rather than a demonstrated market trend, drive that pattern.
-It should not be presented as a proven holiday or seasonal trend.
+## 7. Reproducing the results
 
-## 7. Submission outputs
-
-`validation_predictions.csv` contains 12,000 finite, positive predictions with
-the same load IDs as the template and validation file. `score.py` validates
-both required files and generates `scorer_results/candidate_december.png`.
+The README has the setup steps. scripts/run_submission.py creates the predictions and December chart, and scripts/run_comparisons.py reproduces the Ridge and market column results. The submitted validation_predictions.csv passes the checks in score.py.
